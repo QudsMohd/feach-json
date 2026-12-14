@@ -12,3 +12,13 @@
 const API = "https://jsonplaceholder.typicode.com";
 
 // your code
+async function main() {
+    const response = await fetch(API + "/posts?userId=2&_limit=3");
+    const post = await response.json();
+    
+    console.log(post, post.length);
+    console.log(post.every((u) => u.userId === 2));
+
+    
+}
+main();
